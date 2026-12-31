@@ -12,7 +12,9 @@ button,input{font:inherit}.hidden{display:none!important}
 #gate{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 15%,#fff 0 8%,transparent 25%),linear-gradient(145deg,#ffeef5,#ffd9e8)}
 .gate-card{width:min(470px,100%);padding:32px 24px;text-align:center;background:#ffffffdc;border:2px solid white;border-radius:30px;box-shadow:0 20px 70px #c35c8730;position:relative}
 .gate-card h1{color:var(--deep);font-size:clamp(2rem,8vw,3.2rem);line-height:1.05;margin:8px 0}
-.gate-card p{line-height:1.6}.date-input{width:100%;padding:15px;border:1.5px solid var(--line);border-radius:14px;text-align:center;background:#fff7fa;color:var(--deep);outline:none;letter-spacing:2px}
+.gate-card p{line-height:1.6}.pin-dots{display:flex;justify-content:center;gap:13px;margin:16px 0 10px}.pin-dot{width:13px;height:13px;border:2px solid #e9a8c1;border-radius:50%;background:#fff;transition:.18s}.pin-dot.filled{background:#d95c91;border-color:#d95c91;transform:scale(1.12)}
+.pin-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:290px;margin:18px auto 8px}.pin-key{border:1px solid #f6d0df;background:linear-gradient(145deg,#fffafd,#ffe8f1);color:var(--deep);font-size:1.35rem;font-weight:900;border-radius:17px;min-height:56px;cursor:pointer;box-shadow:0 5px 12px #b94e7710;transition:transform .15s,background .15s}.pin-key:active{transform:scale(.94);background:#ffd6e6}.pin-key.utility{font-size:.9rem}.gate-card.shake{animation:shake .35s ease}@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.pin-hint{font-size:.8rem;color:#b56b89;opacity:.85}
 .btn{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(135deg,#ff9fc3,#ed6c9f);color:white;font-weight:900;cursor:pointer;box-shadow:0 8px 20px #d95c9133;transition:.2s}
 .btn:hover{transform:translateY(-2px)}.gate-card .btn{width:100%;margin-top:12px}
 .gate-error{color:#c13c72;min-height:22px;font-size:.9rem}
@@ -74,11 +76,19 @@ footer{text-align:center;padding:30px 15px 45px;font-size:.85rem;opacity:.7}
     <p>Ada kotak kenangan yang cuma bisa dibuka oleh orang spesial. Tapiii... jawab dulu tanggal spesial kita, ya! 🥺</p>
     <div class="bear-stage"><div class="bear white"><span class="face">•ᴗ•</span><span class="muzzle"></span><span class="heart">💗</span></div><div class="bear brown"><span class="face">•ᴥ•</span><span class="muzzle"></span></div></div>
     <div class="bear-caption">Bubu & Dudu menjaga pintunya~</div>
-    <label for="specialDate" style="display:block;margin:20px 0 8px;font-weight:800;color:#a83e70">Tanggal spesial kita 💌</label>
-    <input class="date-input" id="specialDate" type="text" inputmode="numeric" placeholder="DD - MM - YY" maxlength="10" autocomplete="off">
+    <label style="display:block;margin:20px 0 8px;font-weight:800;color:#a83e70">masukin PIN tanggal spesial kitaa 💌</label>
+    <div class="pin-dots" id="pinDots" aria-label="6 digit PIN">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pinPad">
+      <button class="pin-key" data-key="1">1</button><button class="pin-key" data-key="2">2</button><button class="pin-key" data-key="3">3</button>
+      <button class="pin-key" data-key="4">4</button><button class="pin-key" data-key="5">5</button><button class="pin-key" data-key="6">6</button>
+      <button class="pin-key" data-key="7">7</button><button class="pin-key" data-key="8">8</button><button class="pin-key" data-key="9">9</button>
+      <button class="pin-key utility" data-key="clear">RESET</button><button class="pin-key" data-key="0">0</button><button class="pin-key utility" data-key="back">⌫</button>
+    </div>
     <button class="btn" id="unlock">BUKA KENANGAN KITA ✨</button>
     <div class="gate-error" id="gateError" aria-live="polite"></div>
-    <small style="opacity:.65">Petunjuk: hari, bulan, dan tahun yang selalu kita ingat.</small>
+    <small class="pin-hint">petunjuk: tanggal, bulan, tahun yang selalu kita ingettt 🥺</small>
   </div>
 </div>
 
@@ -145,10 +155,13 @@ footer{text-align:center;padding:30px 15px 45px;font-size:.85rem;opacity:.7}
 <div class="modal" id="modal"><div class="modal-box"><img id="modalImg" alt="Foto kenangan"><p id="modalCaption"></p><button class="btn" id="closeModal">Tutup 💗</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
-$('specialDate').addEventListener('input',e=>{let v=e.target.value.replace(/\D/g,'').slice(0,8);if(v.length>4)v=v.slice(0,2)+'-'+v.slice(2,4)+'-'+v.slice(4);else if(v.length>2)v=v.slice(0,2)+'-'+v.slice(2);e.target.value=v;});
+let enteredPin='';
+function renderPin(){document.querySelectorAll('.pin-dot').forEach((dot,i)=>dot.classList.toggle('filled',i<enteredPin.length));}
+function addPinDigit(digit){if(enteredPin.length>=6)return;enteredPin+=digit;renderPin();$('gateError').textContent='';if(enteredPin.length===6)setTimeout(checkPin,180);}
+function checkPin(){if(enteredPin==='240324'){$('gate').classList.add('hidden');$('main').style.display='block';burst(90);window.scrollTo(0,0);}else{$('gateError').textContent='Eitsss, belum tepattt sayangg. Coba lagiii 🥺';document.querySelector('.gate-card').classList.add('shake');setTimeout(()=>document.querySelector('.gate-card').classList.remove('shake'),400);enteredPin='';renderPin();}}
+document.querySelectorAll('.pin-key').forEach(key=>key.addEventListener('click',()=>{const v=key.dataset.key;if(v==='back')enteredPin=enteredPin.slice(0,-1);else if(v==='clear')enteredPin='';else addPinDigit(v);renderPin();$('gateError').textContent='';}));
+$('unlock').onclick=()=>{if(enteredPin.length!==6){$('gateError').textContent='PIN-nya diisi duluu sampai 6 angka yaa sayangg 💗';return;}checkPin();};
 function burst(n=55){const s=['💗','✨','🌸','🎀','⭐','🧸'];for(let i=0;i<n;i++){let x=document.createElement('span');x.className='confetti';x.textContent=s[Math.floor(Math.random()*s.length)];x.style.left=Math.random()*100+'vw';x.style.fontSize=12+Math.random()*19+'px';x.style.animationDuration=3+Math.random()*4+'s';document.body.append(x);setTimeout(()=>x.remove(),8000)}}
-$('unlock').onclick=()=>{if($('specialDate').value!=='24-03-24'){$('gateError').textContent='Eitsss, belum tepat! Coba ingat tanggal spesial kita lagi 🥺';return;} $('gate').classList.add('hidden');$('main').style.display='block';burst(90);window.scrollTo(0,0);};
-$('specialDate').addEventListener('keydown',e=>{if(e.key==='Enter')$('unlock').click()});
 document.querySelectorAll('.memory').forEach(card=>card.onclick=()=>{$('modalImg').src=card.dataset.photo;$('modalCaption').textContent=card.dataset.caption;$('modal').classList.add('open')});
 $('closeModal').onclick=()=>$('modal').classList.remove('open');$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('open')};
 $('surprise').onclick=()=>{$('last').hidden=false;$('surprise').textContent='YEAY! 💗';burst(120)};
