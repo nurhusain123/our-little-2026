@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
+<title>Our Little World 2027 💗</title>
+<style>
+:root{--pink:#f6a9c6;--deep:#b94e7b;--ink:#654456;--cream:#fffafc;--peach:#ffe0d5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:linear-gradient(145deg,#fff6fa,#fff0f3 48%,#fff8f0);color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;overflow-x:hidden}
+button{font:inherit}.hidden{display:none!important}.screen{min-height:100svh;display:grid;place-items:center;padding:28px 18px;position:relative;overflow:hidden}
+.lock{background:radial-gradient(circle at 20% 15%,#fff 0 4%,transparent 25%),linear-gradient(150deg,#ffe5ef,#fff5f4 60%,#ffe7dc)}
+.lock-card{width:min(410px,100%);text-align:center;padding:28px 22px 30px;border:1px solid #fff;border-radius:34px;background:#ffffffb8;box-shadow:0 22px 70px #c8799c25;backdrop-filter:blur(12px)}
+.eyebrow{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:#c77998;font-weight:800}
+.clock{font-size:clamp(3.7rem,15vw,5.7rem);font-weight:300;letter-spacing:-.07em;line-height:1.1;margin:10px 0 0;color:#9f5877}
+.date{margin:4px 0 20px;color:#a9788e}.bear{font-size:3.4rem;filter:drop-shadow(0 7px 8px #d98eaa30);animation:bob 2.5s ease-in-out infinite}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}h1{font-size:clamp(2.2rem,8vw,3.5rem);line-height:1.05;margin:10px 0}h2{font-size:clamp(2rem,7vw,3rem);margin:8px 0 14px;color:#a44e75}
+p{line-height:1.75}.sub{color:#9b7487;margin:8px auto 20px;max-width:32rem}
+.pin-dots{display:flex;justify-content:center;gap:13px;margin:22px 0 16px}.dot{width:13px;height:13px;border:1.5px solid #d98cac;border-radius:50%}.dot.on{background:#d98cac;box-shadow:0 0 0 5px #f8dce8}
+.keypad{display:grid;grid-template-columns:repeat(3,68px);gap:11px;justify-content:center;margin:18px auto}.key{height:60px;border:0;border-radius:20px;background:#fff9fc;color:#a44e75;font-size:1.35rem;box-shadow:0 5px 15px #bd79951b;cursor:pointer;transition:.18s}.key:active{transform:scale(.92);background:#ffe1ed}.key small{display:block;font-size:.55rem;letter-spacing:.13em;color:#c18ba1}.key.empty{visibility:hidden}.hint{font-size:.83rem;color:#b77e96;min-height:22px}
+.primary,.soft{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(120deg,#e995b6,#f2b4c5);color:white;font-weight:800;box-shadow:0 8px 20px #d887a833;cursor:pointer}.soft{background:#fff;color:#b35c81;border:1px solid #f5d5e1;box-shadow:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:center;gap:7px;flex-wrap:wrap;padding:10px;background:#fffaf0d9;backdrop-filter:blur(12px);border-bottom:1px solid #f8e4eb}
+nav a{font-size:.78rem;color:#a45b7a;text-decoration:none;padding:8px 11px;border-radius:99px}nav a:hover{background:#ffe5ef}
+.section{padding:82px 18px;max-width:1000px;margin:auto;text-align:center;position:relative}.tag{display:inline-block;padding:7px 13px;border-radius:99px;background:#ffe8f0;color:#b35e82;font-size:.78rem;font-weight:800}
+.paper{max-width:720px;margin:22px auto;padding:clamp(22px,5vw,42px);text-align:left;background:#fffdfb;border:1px solid #f7e5e8;border-radius:26px;box-shadow:0 16px 45px #b77a8a12;transform:rotate(-.4deg)}
+.type{white-space:pre-line;min-height:130px}.cursor{display:inline-block;width:2px;height:1em;background:#cf7f9d;vertical-align:middle;animation:blink .8s steps(2) infinite}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px auto;max-width:850px}.memory{margin:0;background:white;padding:9px 9px 14px;border-radius:15px;box-shadow:0 10px 28px #b77a8a18;transform:rotate(var(--tilt));transition:.25s}.memory:hover{transform:translateY(-5px) rotate(0)}.memory img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:9px}.memory figcaption{font-family:Georgia,serif;font-size:.9rem;padding:10px 2px 0;color:#95637a}
+.love-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:760px;margin:28px auto}.love{padding:22px;border-radius:23px;background:#fff;box-shadow:0 10px 30px #b77a8a12;text-align:left}.love b{color:#b45c81}.love span{font-size:1.6rem;display:block;margin-bottom:7px}
+.wishes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;max-width:700px;margin:28px auto}.wish{background:#fff;padding:19px;border-radius:20px;border:1px solid #f9e1e9}
+.final-card{max-width:700px;margin:22px auto;background:linear-gradient(145deg,#fff,#fff1f5);padding:34px 24px;border-radius:30px;box-shadow:0 18px 55px #b77a8a19}
+footer{text-align:center;padding:40px 20px;color:#b47e94;font-size:.85rem}
+.float{position:fixed;pointer-events:none;z-index:0;opacity:.55;animation:drift 8s ease-in-out infinite}.f1{top:12%;left:5%}.f2{top:36%;right:6%;animation-delay:2s}.f3{bottom:13%;left:9%;animation-delay:4s}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:20}
+@keyframes bob{50%{transform:translateY(-9px) rotate(4deg)}}@keyframes blink{50%{opacity:0}}@keyframes drift{50%{transform:translateY(-18px) rotate(12deg)}}
+@media(max-width:650px){.gallery{grid-template-columns:repeat(2,1fr);gap:10px}.love-grid,.wishes{grid-template-columns:1fr}nav{gap:2px}nav a{font-size:.7rem;padding:7px 8px}.section{padding:65px 16px}}
+</style></head>
+<body>
+<div class="float f1">♡</div><div class="float f2">✦</div><div class="float f3">🦋</div><canvas id="confetti"></canvas>
+<section class="screen lock" id="lock">
+ <div class="lock-card">
+  <div class="eyebrow">a tiny world, just for you</div><div class="clock">♡</div><div class="date">24 Maret 2024 · our special day</div>
+  <div class="bear">🐻‍❄️ 💗 🧸</div>
+  <h1>Our Little<br>World 2027</h1>
+  <p class="sub">haiii MOIIIIII sayangg!! ada dunia kecil yang aku siapin khusus buat kamuuu. masukin tanggal spesial kita dulu yaaa ♡</p>
+  <div class="pin-dots" id="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i><i class="dot"></i></div>
+  <div class="keypad" id="keypad">
+   <button class="key" data-n="1">1<small>&nbsp;</small></button><button class="key" data-n="2">2<small>ABC</small></button><button class="key" data-n="3">3<small>DEF</small></button>
+   <button class="key" data-n="4">4<small>GHI</small></button><button class="key" data-n="5">5<small>JKL</small></button><button class="key" data-n="6">6<small>MNO</small></button>
+   <button class="key" data-n="7">7<small>PQRS</small></button><button class="key" data-n="8">8<small>TUV</small></button><button class="key" data-n="9">9<small>WXYZ</small></button>
+   <button class="key empty"></button><button class="key" data-n="0">0<small>+</small></button><button class="key" id="del">⌫<small>delete</small></button>
+  </div>
+  <div class="hint" id="hint">password-nya tanggal yang selalu aku inget 💗</div>
+  <button class="primary" id="unlock">buka little world ♡</button>
+ </div>
+</section>
+<main id="world" class="hidden">
+<nav><a href="#message">a little message</a><a href="#recap">our recap</a><a href="#love">things i love</a><a href="#wishes">our wishes</a><a href="#last">one last thing</a></nav>
+<section class="section" id="message"><span class="tag">01 · a little message</span><h2>HAPPY NEW YEAR,<br>MOIIIIII SAYANGGG!!</h2>
+ <p class="sub">tahun baru lagiii, tapi orang yang pengen aku ajak cerita dan ketawa masih orang yang samaaa: kamuuu.</p>
+ <div class="paper"><div class="eyebrow">a message from me to you</div><p class="type" id="typed"></p><span class="cursor"></span></div>
+ <button class="soft" id="music">♫ nyalain musik kita</button>
+</section>
+<section class="section" id="recap"><span class="tag">02 · our little memories</span><h2>Our 2026 Recap 📸</h2><p class="sub">sembilan potongan kecil dari banyak hal yang pengen aku simpen lama-lama. tiap foto punya ceritanyaaa.</p>
+ <div class="gallery">
+  <figure class="memory" style="--tilt:-2deg"><img src="images/memory-01.jpg" alt="Kenangan 1"><figcaption>little moments, big smiles ♡</figcaption></figure>
+  <figure class="memory" style="--tilt:2deg"><img src="images/memory-02.jpg" alt="Kenangan 2"><figcaption>we made it to the top!</figcaption></figure>
+  <figure class="memory" style="--tilt:-1deg"><img src="images/memory-03.jpg" alt="Kenangan 3"><figcaption>sun, sea, and us 🌊</figcaption></figure>
+  <figure class="memory" style="--tilt:2deg"><img src="images/memory-04.jpg" alt="Kenangan 4"><figcaption>a cozy little escape</figcaption></figure>
+  <figure class="memory" style="--tilt:-2deg"><img src="images/memory-05.jpg" alt="Kenangan 5"><figcaption>little steps, big memories</figcaption></figure>
+  <figure class="memory" style="--tilt:1deg"><img src="images/memory-06.jpg" alt="Kenangan 6"><figcaption>just being us</figcaption></figure>
+  <figure class="memory" style="--tilt:2deg"><img src="images/memory-07.jpg" alt="Kenangan 7"><figcaption>a sunny day together</figcaption></figure>
+  <figure class="memory" style="--tilt:-2deg"><img src="images/memory-08.jpg" alt="Kenangan 8"><figcaption>soft little memory</figcaption></figure>
+  <figure class="memory" style="--tilt:1deg"><img src="images/memory-09.jpg" alt="Kenangan 9"><figcaption>silly us, happy hearts</figcaption></figure>
+ </div><p class="sub">dan masih banyak cerita lain yang belum masuk galeri ini. semoga kita punya banyaaak kesempatan buat bikin kenangan baru yaaa.</p>
+</section>
+<section class="section" id="love"><span class="tag">03 · tiny things i adore</span><h2>Things I Love About You</h2><p class="sub">ini cuma beberapa yaaa, soalnya kalau ditulis semua kayaknya websitenya nggak bakal selesai 😭</p>
+ <div class="love-grid">
+  <div class="love"><span>🌷</span><b>cara kamu jadi diri sendiri</b><p>ada hal-hal kecil dari kamu yang selalu bikin hari terasa lebih hangat.</p></div>
+  <div class="love"><span>🐻</span><b>lucu kamu itu lohhh</b><p>kadang random, kadang jahil, tapi selalu punya cara bikin aku senyum.</p></div>
+  <div class="love"><span>💌</span><b>kesabaran kamu</b><p>makasih udah mau memahami aku dan tetap jadi kamu yang hebat.</p></div>
+  <div class="love"><span>✨</span><b>all the little things</b><p>dari obrolan receh sampai momen sederhana, semuanya berarti buat aku.</p></div>
+ </div>
+</section>
+<section class="section" id="wishes"><span class="tag">04 · a fresh little chapter</span><h2>Our Little Wishes 2027 ✨</h2><p class="sub">nggak harus semuanya sempurna. semoga tahun ini kita bisa jalanin pelan-pelan, bareng-bareng.</p>
+ <div class="wishes"><div class="wish">🌸 lebih banyak hari bahagia</div><div class="wish">🧸 lebih banyak quality time</div><div class="wish">🌈 saling dukung dan tumbuh</div><div class="wish">💗 lebih banyak cerita untuk dikenang</div></div>
+ <p class="sub">semoga hal-hal baik nemuin kamu, semoga kamu selalu punya alasan buat bangga sama diri sendiri, dan semoga kita terus belajar jadi lebih baik yaaa.</p>
+</section>
+<section class="section" id="last"><span class="tag">05 · one last thing</span><h2>pssst... MOIIIIII 💗</h2><div class="final-card"><div class="bear">🐻‍❄️ 💞 🧸</div><h2>thank you for being my favorite person to make memories with.</h2><p>makasih udah hadir di banyak cerita aku. kalau nanti ada hari yang capek, semoga kita inget kalau kita pernah dan masih punya banyak hal kecil yang layak disyukuri.</p><p><b>happy new year, sayanggkuuu.</b><br>let's make our little world even sweeter in 2027. ♡</p><button class="primary" id="surprise">klik kalau masih mau satu kejutan hehe</button><p id="surpriseText" class="hidden">I LOVE YOUUU, MOIIIIII!! 💗🐻‍❄️🧸</p></div></section>
+<footer>made with lots of love · just for MOIIIIII ♡</footer>
+</main>
+<script>
+let pin="";const dots=[...document.querySelectorAll(".dot")],hint=document.getElementById("hint");
+function draw(){dots.forEach((d,i)=>d.classList.toggle("on",i<pin.length))}
+document.querySelectorAll("[data-n]").forEach(b=>b.addEventListener("click",()=>{if(pin.length<6){pin+=b.dataset.n;draw();hint.textContent=pin.length===6?"udah lengkap, coba buka yaaa ♡":" ";}}));
+document.getElementById("del").onclick=()=>{pin=pin.slice(0,-1);draw();hint.textContent="password-nya tanggal spesial kita 💗"};
+document.getElementById("unlock").onclick=()=>{if(pin==="240324"){document.getElementById("lock").classList.add("hidden");document.getElementById("world").classList.remove("hidden");startMusic();typeMessage();confetti();window.scrollTo(0,0)}else{hint.textContent="hmm belum tepattt, coba inget tanggal spesial kita yaaa 🥺";pin="";draw()}};
+const msg="haiii sayangg!!\\n\\nselamat tahun baruuu yaaa. makasih udah jadi bagian dari cerita aku, dari hal-hal receh yang bikin ketawa sampai momen yang bakal selalu aku inget.\\n\\naku nggak tau 2027 bakal bawa cerita apa, tapi aku berharap ada banyak hal baik buat kamu. jangan lupa istirahat, jangan terlalu keras sama diri sendiri, dan tetap jadi MOIIIIII yang lucuuu dan hebat.\\n\\naku seneng bisa punya banyak kenangan sama kamu. semoga kita bisa bikin lebih banyak lagi. iyaa, lebih banyaaak!! ♡";
+function typeMessage(){let el=document.getElementById("typed"),i=0;let timer=setInterval(()=>{el.textContent=msg.slice(0,i++);if(i>msg.length)clearInterval(timer)},24)}
+let audioCtx,osc,gain,playing=false;
+function startMusic(){if(playing)return;try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);let notes=[523.25,659.25,783.99,659.25,587.33,698.46,880,698.46];let idx=0;function play(){if(!playing)return;osc=audioCtx.createOscillator();osc.type="sine";osc.frequency.value=notes[idx++%notes.length];osc.connect(gain);osc.start();osc.stop(audioCtx.currentTime+.28);setTimeout(play,360)}playing=true;play();document.getElementById("music").textContent="♫ musik sedang diputar";}catch(e){}}
+document.getElementById("music").onclick=()=>{if(!playing)startMusic();else{playing=false;if(audioCtx)audioCtx.close();document.getElementById("music").textContent="♫ nyalain musik kita"}};
+document.getElementById("surprise").onclick=()=>{document.getElementById("surpriseText").classList.remove("hidden");confetti()};
+function confetti(){let c=document.getElementById("confetti"),x=c.getContext("2d");c.width=innerWidth;c.height=innerHeight;let bits=Array.from({length:100},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,v:2+Math.random()*4,s:3+Math.random()*5,r:Math.random()*6}));let frame=0;function go(){x.clearRect(0,0,c.width,c.height);bits.forEach(b=>{b.y+=b.v;b.x+=Math.sin((b.y+b.r)/20);x.save();x.translate(b.x,b.y);x.rotate(b.r);x.fillStyle=["#f3a7c2","#f8c8a9","#d9b7e8","#fff"][Math.floor(b.r)%4];x.fillRect(0,0,b.s,b.s*1.8);x.restore()});if(++frame<130)requestAnimationFrame(go);else x.clearRect(0,0,c.width,c.height)}go()}
+</script></body></html>
